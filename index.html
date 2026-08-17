@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Type Shit</title>
+    <title>Type Shit - Daniel Teda</title>
     <style>
-        /* CSS 样式：重置默认边距并设置居中与炫酷背景 */
         * {
             margin: 0;
             padding: 0;
@@ -20,65 +19,103 @@
             background: linear-gradient(135deg, #0f172a, #1e1b4b, #311042);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             overflow: hidden;
+            cursor: pointer;
+            user-select: none;
         }
 
-        /* 文字容器样式 */
         .container {
             text-align: center;
             padding: 2rem;
+            max-width: 800px;
         }
 
         h1 {
             color: #ffffff;
-            font-size: clamp(2rem, 5vw, 4rem);
+            font-size: clamp(1.8rem, 4vw, 3.5rem);
             font-weight: 700;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            /* 添加淡入浮动动画 */
-            animation: fadeInScale 1.2s ease-out forwards;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
         }
 
-        /* 动画定义 */
-        @keyframes fadeInScale {
-            0% {
-                opacity: 0;
-                transform: translateY(20px) scale(0.95);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+        .tip {
+            color: #94a3b8;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes shake {
+            0% { transform: translate(0, 0); }
+            20% { transform: translate(-10px, 5px); }
+            40% { transform: translate(10px, -5px); }
+            60% { transform: translate(-5px, -5px); }
+            80% { transform: translate(5px, 5px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        .shake-it {
+            animation: shake 0.4s ease-in-out;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- 动态渲染的标题 -->
-        <h1 id="display-text"></h1>
+    <div class="container" id="click-zone">
+        <h1 id="display-text">Type shit, Daniel Teda</h1>
+        <div class="tip" id="tip-text">[ Click anywhere to continue ]</div>
     </div>
 
     <script>
-        // JavaScript 逻辑：动态将句子渲染到 DOM 中
-        const targetText = "Type shit, Daniel Teda";
-        const headingElement = document.getElementById("display-text");
-
-        // 直接赋值显示
-        headingElement.textContent = targetText;
-
-        // 如果你希望加上打字机效果，可以解除下面这段代码的注释：
-        /*
-        let index = 0;
-        headingElement.textContent = "";
-        function typeWriter() {
-            if (index < targetText.length) {
-                headingElement.textContent += targetText.charAt(index);
-                index++;
-                setTimeout(typeWriter, 100);
+        const storySteps = [
+            {
+                text: "Type shit, Daniel Teda",
+                tip: "[ Click anywhere to continue ]"
+            },
+            {
+                text: "Wait, you actually clicked? 🤨",
+                tip: "[ Click to see what Daniel Teda is up to ]"
+            },
+            {
+                text: "Right at this moment, Daniel Teda is frantically typing code... 💻",
+                tip: "[ Click to rush him ]"
+            },
+            {
+                text: "Hurry up! Keep rushing and the GPU is gonna melt 🔥💥",
+                tip: "[ Carefully click one more time ]"
+            },
+            {
+                text: "Just kidding, there's actually nothing behind this page (っ•̀ω•́)っ",
+                tip: "[ Click for the ultimate truth ]"
+            },
+            {
+                text: "🎉 Congratulations, you've unlocked a new height of boredom!",
+                tip: "[ Loop: Click to start over ]"
             }
-        }
-        typeWriter();
-        */
+        ];
+
+        let currentIndex = 0;
+        const textElement = document.getElementById("display-text");
+        const tipElement = document.getElementById("tip-text");
+        const container = document.getElementById("click-zone");
+
+        document.body.addEventListener("click", () => {
+            currentIndex = (currentIndex + 1) % storySteps.length;
+            
+            textElement.textContent = storySteps[currentIndex].text;
+            tipElement.textContent = storySteps[currentIndex].tip;
+
+            if (currentIndex === 3) {
+                container.classList.add("shake-it");
+                setTimeout(() => container.classList.remove("shake-it"), 400);
+            }
+        });
     </script>
 
 </body>

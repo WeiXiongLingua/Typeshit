@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type Shit</title>
+    <style>
+        /* CSS 样式：重置默认边距并设置居中与炫酷背景 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f172a, #1e1b4b, #311042);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* 文字容器样式 */
+        .container {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            /* 添加淡入浮动动画 */
+            animation: fadeInScale 1.2s ease-out forwards;
+        }
+
+        /* 动画定义 */
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 动态渲染的标题 -->
+        <h1 id="display-text"></h1>
+    </div>
+
+    <script>
+        // JavaScript 逻辑：动态将句子渲染到 DOM 中
+        const targetText = "Type shit, Daniel Teda";
+        const headingElement = document.getElementById("display-text");
+
+        // 直接赋值显示
+        headingElement.textContent = targetText;
+
+        // 如果你希望加上打字机效果，可以解除下面这段代码的注释：
+        /*
+        let index = 0;
+        headingElement.textContent = "";
+        function typeWriter() {
+            if (index < targetText.length) {
+                headingElement.textContent += targetText.charAt(index);
+                index++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        typeWriter();
+        */
+    </script>
+
+</body>
+</html>
